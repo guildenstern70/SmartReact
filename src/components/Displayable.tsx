@@ -9,7 +9,7 @@ import './Displayable.css';
 
 type DisplayableProps = {
     display: boolean;
-    floatRight: boolean;
+    floatRight?: boolean;
     children: JSX.Element;
 }
 
@@ -17,16 +17,12 @@ type DisplayableState = Record<string, never>;
 
 export default class Displayable extends React.Component<DisplayableProps, DisplayableState> {
 
-    static defaultProps = {
-        floatRight: false,
-    };
-
     componentStyle: string;
 
     constructor(props: DisplayableProps) {
         super(props);
         this.componentStyle = 'notdisplayed';
-        console.log('Display card: ' + this.props.display + '(Right? ' + this.props.floatRight + ')');
+        console.log('Display card: ' + this.props.display + '(Right? ' + Boolean(this.props.floatRight) + ')');
     }
 
     componentDidMount(): void {

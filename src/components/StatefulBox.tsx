@@ -24,8 +24,7 @@ export default class StatefulBox extends React.Component<StatefulProps, Stateful
     };
 
     private componentStyle: string;
-    // @ts-ignore
-    private interval: NodeJS.Timer | undefined;
+    private interval: ReturnType<typeof setInterval> | undefined;
 
     constructor(props: StatefulProps) {
         super(props);
